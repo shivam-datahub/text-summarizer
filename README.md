@@ -1,38 +1,55 @@
-# AI Text Summarizer
+# 📝 AI Text Summarizer
 
-T5 model se text summary. Do interface hain:
+A web app that summarizes conversations and text using a T5 Transformer model.
 
-- `streamlit_app.py`: Streamlit Community Cloud par deploy ke liye
-- `main.py` + `templates/index.html`: Flask version (original design)
+🔗 **Live Demo:** https://text-summarizer-sm.streamlit.app/
 
-Model weights is repo mein nahi hain (GitHub 100 MB se badi file block karta hai).
-Woh Hugging Face model repo se load hote hain.
+🤗 **Model:** https://huggingface.co/shivamdata/t5-summarizer
 
-## 1. Model Hugging Face par upload karein
-1. huggingface.co par account banayein, phir New > Model, naam `t5-summarizer`, Public.
-2. Files > Add file > Upload files: `saved_summary_model` folder ki **saari files**
-   daalein (`model.safetensors` zaroor).
-3. `summarizer.py` mein model ID `shivamdata/t5-summarizer` set hai.
+## Features
 
-## 2. Code GitHub par upload karein
-GitHub par nayi repo `text-summarizer` banayein, phir is folder mein:
+- Summarizes conversations and short text
+- Streamlit web app (deployed)
+- Flask version with a custom HTML interface
+- Model is loaded from Hugging Face Hub
 
-    git init
-    git add .
-    git commit -m "Initial commit"
-    git branch -M main
-    git remote add origin https://github.com/YOUR-GITHUB-USERNAME/text-summarizer.git
-    git push -u origin main
+## Tech Stack
 
-## 3. Deploy
-1. share.streamlit.io par GitHub se sign in karein.
-2. Create app > apni repo, branch `main`, main file `streamlit_app.py`.
-3. Advanced settings mein Python 3.12 chunein, phir Deploy.
+Python, PyTorch, Hugging Face Transformers, T5, Streamlit, Flask
 
-GitHub par push karne se app apne aap update ho jaata hai.
+## How It Works
 
-## Local run (Flask)
-`saved_summary_model` folder yahan rakhein, phir:
+1. **Clean:** removes line breaks, HTML tags and extra spaces, then lowercases the text
+2. **Tokenize:** converts text into tokens (maximum 512)
+3. **Generate:** the T5 model creates the summary using beam search
+4. **Decode:** converts tokens back into text
 
-    pip install -r requirements.txt
-    python main.py
+## Project Structure
+
+```
+text-summarizer/
+├── streamlit_app.py      # Streamlit app
+├── main.py               # Flask app
+├── summarizer.py         # Model loading and summarization
+├── templates/
+│   └── index.html        # Flask UI
+├── requirements.txt
+└── README.md
+```
+
+## Run Locally
+
+```bash
+git clone https://github.com/shivam-datahub/text-summarizer.git
+cd text-summarizer
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+For the Flask version, run `python main.py` and open http://localhost:5000
+
+## Limitations
+
+- Input longer than 512 tokens is cut off
+- Summaries may copy sentences or miss details
+- Output is in lowercase
