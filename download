@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+saved_summary_model/
+*.safetensors
+*.bin

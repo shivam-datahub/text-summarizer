@@ -1,0 +1,30 @@
+import streamlit as st
+
+from summarizer import load_model, summarize_dialogue
+
+st.set_page_config(page_title="AI Text Summarizer", page_icon="📝")
+
+
+@st.cache_resource(show_spinner="Model load ho raha hai...")
+def get_model():
+    return load_model()
+
+
+st.title("AI Text Summarizer")
+st.caption("Powered by HuggingFace Transformer")
+
+tokenizer, model, device = get_model()
+
+with st.form("summarization-form"):
+    text = st.text_area("Enter Your Text", height=220,
+                        placeholder="Write or paste your content here...")
+    submitted = st.form_submit_button("✨ Summarize Text")
+
+if submitted:
+    if not text.strip():
+        st.warning("Please enter some text first.")
+    else:
+        with st.spinner("Generating summary..."):
+            summary = summarize_dialogue(text, tokenizer, model, device)
+        st.subheader("📝 Generated Summary")
+        st.write(summary)
