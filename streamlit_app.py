@@ -1,4 +1,5 @@
 import streamlit as st
+import re
 
 from summarizer import load_model, summarize_dialogue
 
@@ -27,4 +28,8 @@ if submitted:
         with st.spinner("Generating summary..."):
             summary = summarize_dialogue(text, tokenizer, model, device)
         st.subheader("📝 Generated Summary")
+        summary = re.sub(r"(^|[.!?]\s+)([a-z])",
+                         lambda m: m.group(1) + m.group(2).upper(), summary)
+        for name in re.findall(r"^\s*(\w+):", text, flags=re.M):
+            summary = re.sub(rf"\b{re.escape(name)}\b", name, summary, flags=re.I)
         st.write(summary)
